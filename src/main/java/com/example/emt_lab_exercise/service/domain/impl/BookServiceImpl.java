@@ -6,6 +6,7 @@ import java.util.Optional;
 import com.example.emt_lab_exercise.model.domain.Book;
 import com.example.emt_lab_exercise.model.domain.Category;
 import com.example.emt_lab_exercise.model.domain.Condition;
+import com.example.emt_lab_exercise.model.exception.BookNoAvailableCopiesException;
 import com.example.emt_lab_exercise.model.exception.BookNotInBadConditionException;
 import com.example.emt_lab_exercise.repository.BookRepository;
 import com.example.emt_lab_exercise.service.domain.BookService;
@@ -66,11 +67,10 @@ public class BookServiceImpl implements BookService {
     public Optional<Book> markAsRented(Long id) {
         return bookRepository.findByIdAndDeletedFalse(id)
                 .map(book -> {
-                    if (book.getAvailableCopies() > 0) {
-                        book.setAvailableCopies(book.getAvailableCopies() - 1);
-                        return bookRepository.save(book);
-                    }
-                    return book;
+                    if(book.getAvailableCopies() == 0) throw new BookNoAvailableCopiesException(id);
+
+                    book.setAvailableCopies(book.getAvailableCopies() - 1);
+                    return bookRepository.save(book);
                 });
     }
 

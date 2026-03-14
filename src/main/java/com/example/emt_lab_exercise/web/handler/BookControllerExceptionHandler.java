@@ -1,6 +1,7 @@
 package com.example.emt_lab_exercise.web.handler;
 
 import com.example.emt_lab_exercise.model.exception.AuthorNotFoundException;
+import com.example.emt_lab_exercise.model.exception.BookNoAvailableCopiesException;
 import com.example.emt_lab_exercise.model.exception.BookNotFoundException;
 import com.example.emt_lab_exercise.model.exception.BookNotInBadConditionException;
 import com.example.emt_lab_exercise.web.controller.BookController;
@@ -32,5 +33,13 @@ public class BookControllerExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(ApiError.of(HttpStatus.NOT_FOUND, exception.getMessage()));
+    }
+
+
+    @ExceptionHandler(BookNoAvailableCopiesException.class)
+    public ResponseEntity<ApiError> handleBookNoAvailableCopiesException(BookNoAvailableCopiesException exception) {
+        return ResponseEntity
+                .status(HttpStatus. BAD_REQUEST)
+                .body(ApiError.of(HttpStatus.BAD_REQUEST, exception.getMessage()));
     }
 }
